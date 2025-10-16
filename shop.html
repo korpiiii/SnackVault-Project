@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harvy's Snacku Shop</title>
+    <link rel="stylesheet" href="shop-style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">PHP API System</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" class="active">Transaction</a></li>
+                <li><button id="toggleDashboard" class="btn-secondary">Dashboard</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <h3>Transaction History</h3>
+            <div id="transactionHistory" class="transaction-list">
+                <p class="empty-state">No transactions yet</p>
+            </div>
+            <button id="clearHistory" class="btn-clear">Clear History</button>
+        </aside>
+
+        <main class="content">
+            <header class="page-header">
+                <h1>Harvy's Snacku Shop</h1>
+            
+            </header>
+
+            <section class="dashboard" id="dashboard" style="display: none;">
+                <h2>Transaction Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Transactions</h3>
+                        <p class="stat-value" id="totalTransactions">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <p class="stat-value" id="totalRevenue">₱0.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Successful</h3>
+                        <p class="stat-value success" id="successCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Failed</h3>
+                        <p class="stat-value error" id="failedCount">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="products-section">
+                <h2>Available Products</h2>
+                
+                <div class="product-grid">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <img src="attached_assets/pompoms.png" alt="Pompoms">
+                        </div>
+                        <div class="product-header">
+                            <h3>Pompoms</h3>
+                            <span class="product-price">₱5.00</span>
+                        </div>
+                        <p class="product-desc">Crunchy corn puffs na sweet at masarap!</p>
+                        
+                        <form class="transaction-form" data-snack="pompoms" data-price="5">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label>Cash Amount (₱)</label>
+                                    <input type="number" name="cash" step="0.01" min="0" placeholder="0.00" required>
+                                </div>
+                                <div class="form-field">
+                                    <label>Quantity</label>
+                                    <input type="number" name="quantity" min="1" placeholder="0" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-submit">Process Transaction</button>
+                        </form>
+                        
+                        <div class="result" data-result="pompoms"></div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-image">
+                            <img src="attached_assets/chikadees.png" alt="Chickadees">
+                        </div>
+                        <div class="product-header">
+                            <h3>Chickadees</h3>
+                            <span class="product-price">₱25.00</span>
+                        </div>
+                        <p class="product-desc">Crispy chicken-flavored snacks yum!</p>
+                        
+                        <form class="transaction-form" data-snack="chickadees" data-price="25">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label>Cash Amount (₱)</label>
+                                    <input type="number" name="cash" step="0.01" min="0" placeholder="0.00" required>
+                                </div>
+                                <div class="form-field">
+                                    <label>Quantity</label>
+                                    <input type="number" name="quantity" min="1" placeholder="0" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-submit">Process Transaction</button>
+                        </form>
+                        
+                        <div class="result" data-result="chickadees"></div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-image">
+                            <img src="attached_assets/cheezballs.png" alt="Cheez Balls">
+                        </div>
+                        <div class="product-header">
+                            <h3>Cheez Balls</h3>
+                            <span class="product-price">₱100.00</span>
+                        </div>
+                        <p class="product-desc">Cheese-flavored balls na sobrang sarap!</p>
+                        
+                        <form class="transaction-form" data-snack="cheezballs" data-price="100">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label>Cash Amount (₱)</label>
+                                    <input type="number" name="cash" step="0.01" min="0" placeholder="0.00" required>
+                                </div>
+                                <div class="form-field">
+                                    <label>Quantity</label>
+                                    <input type="number" name="quantity" min="1" placeholder="0" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-submit">Process Transaction</button>
+                        </form>
+                        
+                        <div class="result" data-result="cheezballs"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="receipt-section" id="receiptSection" style="display: none;">
+                <h2>Transaction Receipt</h2>
+                <div id="receiptContent" class="receipt-box"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="shop-script.js"></script>
+</body>
+</html>
